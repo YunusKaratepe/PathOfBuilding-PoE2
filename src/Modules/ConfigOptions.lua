@@ -1286,6 +1286,9 @@ Huge sets the radius to 11.
 	{ var = "conditionStealthBrokenRecently", type = "check", label = "Has Stealth broken Recently?", ifCond = "StealthBrokenRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:StealthBrokenRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionAmbushing", type = "check", label = "Are you Ambushing?", ifCond = "Ambushing", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionReadied", type = "check", label = "Are you Readied?", ifCond = "Readied", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Readied", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1580,7 +1583,7 @@ Huge sets the radius to 11.
 	{ var = "conditionImpaledRecently", type = "check", ifCond = "ImpaledRecently", label = "Impaled an enemy recently?", apply = function(val, modList, enemyModLIst)
 		modList:NewMod("Condition:ImpaledRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales on enemy (if not maximum):", ifFlag = "impale", apply = function(val, modList, enemyModList)
+	{ var = "multiplierImpalesOnEnemy", type = "countAllowZero", label = "# of Impales on target (if not maximum):", ifEnemyMult = "ImpaleStacks", tooltip = "By default, a target can have up to 20 Impales plus bonuses from passives and items.\nLeave blank to use your maximum.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:ImpaleStacks", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
 	{ var = "multiplierFragileRegrowth", type = "count", label = "# of Fragile Regrowth Stacks:", ifMult = "FragileRegrowthCount", apply = function(val, modList, enemyModList)
@@ -1906,6 +1909,9 @@ Huge sets the radius to 11.
 	end },
 	{ var = "conditionEnemyIsolated", type = "check", label = "Is the enemy Isolated?", ifEnemyCond = "Isolated", tooltip = "A target is Isolated if none of its allies are within 6m of it.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Isolated", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
+	{ var = "conditionEnemyHighAlert", type = "check", label = "Is the enemy on High Alert?", ifEnemyCond = "HighAlert", tooltip = "Enemies on High Alert have 30% increased Detection Range, and Unique monsters cannot be Blinded while on High Alert.", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:HighAlert", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
 	{ var = "conditionEnemyIntimidated", type = "check", label = "Is the enemy Intimidated?", tooltip = "Intimidate is a Debuff that inflicts 10% increased damage taken and 10% reduced damage dealt.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Intimidated", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
